@@ -1,0 +1,488 @@
+/* ============================================================
+   PREMIUM TIER — STYLE.CSS
+   ============================================================
+   HOW TO READ THIS FILE:
+   ✏️  EDIT ZONE  — the :root block right below. Change colors,
+                    fonts, and spacing numbers here and the whole
+                    site updates, because every rule after this
+                    references these variables instead of raw values.
+   🔒 STRUCTURE   — everything after the :root block. Selector NAMES
+                    (like .service-row or .booking-layout) are what
+                    the HTML and JS depend on. Don't rename, delete,
+                    or reorder a selector name. You CAN safely nudge
+                    plain numbers inside a rule (padding, gap,
+                    font-size) — just don't touch the word left of
+                    the colon.
+   ============================================================ */
+
+/* ✏️✏️✏️ EDIT ZONE STARTS HERE — REBRAND A NEW CLIENT BY CHANGING
+   ONLY THE VALUES BELOW, NOT THE VARIABLE NAMES ON THE LEFT ✏️✏️✏️ */
+:root {
+  /* --- BRAND COLORS ---
+     This tier is dark-and-warm instead of light-and-fresh:
+     deep hunter green + charcoal, with a brass/gold accent. */
+  --color-primary: #16261C;      /* deep hunter green — hero panel, header */
+  --color-charcoal: #0F1310;     /* near-black — footer, dark text on cream */
+  --color-gold: #B8935A;         /* brass/gold accent — buttons, dividers, dots */
+  --color-gold-light: #D8B98A;
+
+  /* --- NEUTRALS --- */
+  --color-cream: #F1EAD9;        /* warm off-white — replaces pure white everywhere */
+  --color-sage: #8A9A82;         /* muted green-grey for secondary text on dark bg */
+  --color-text: #cf1475;
+  --color-text-light: #6B6459;
+  --color-border: #E1D8C4;
+
+  /* --- TYPOGRAPHY ---
+     Two font roles: --font-display = serif, used ONLY for headlines
+     (h1/h2/h3, logo). --font-body = sans, used for everything else.
+     To swap fonts: change BOTH these variables AND the Google Fonts
+     <link> in index.html so they match. */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Jost', -apple-system, sans-serif;
+
+  /* --- LAYOUT --- */
+  --container-width: 1200px;   /* max page width */
+  --radius: 2px;                /* corner roundness — almost-square on purpose for this tier's formal look */
+  --shadow-md: 0 12px 32px rgba(0,0,0,0.18);
+  --transition: 0.25s ease;     /* speed of hover animations site-wide */
+}
+/* ✏️✏️✏️ EDIT ZONE ENDS HERE — everything below is 🔒 STRUCTURE ✏️✏️✏️ */
+
+
+/* ============================================================
+   🔒 RESET / BASE — do not remove.
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-cream);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h2 { font-size: 2.4rem; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+
+/* 🔒 .container — every section wraps in this for consistent page width. */
+.container { max-width: var(--container-width); margin: 0 auto; padding: 0 32px; }
+section { padding: 110px 0; } /* ✏️ safe to nudge for more/less space between sections */
+
+.section-heading { max-width: 620px; margin-bottom: 56px; }
+.section-heading.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-label {
+  display: block;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  margin-bottom: 14px;
+}
+.section-sub { color: var(--color-text-light); margin-top: 14px; font-size: 1.02rem; }
+
+/* ============================================================
+   🔒 BUTTONS — squared-off, uppercase, letter-spaced.
+   .btn is the base every button shares; .btn-gold / .btn-ghost are
+   modifier classes. Keep all class names — HTML uses them together.
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.btn-gold { background: var(--color-gold); color: var(--color-charcoal); }
+.btn-gold:hover { background: var(--color-gold-light); }
+.btn-ghost { background: transparent; border-color: rgba(241,234,217,0.4); color: var(--color-cream); }
+.btn-ghost:hover { border-color: var(--color-cream); }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ============================================================
+   🔒 HEADER — must stay position: fixed; .scrolled is toggled by
+   script.js once the visitor scrolls past the hero. Don't rename.
+   ============================================================ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.site-header.scrolled { background: rgba(22,38,28,0.96); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 92px; }
+.logo {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  font-size: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.logo-sub {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-top: 2px;
+}
+
+.main-nav { display: flex; align-items: center; gap: 36px; }
+.main-nav a {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  color: var(--color-cream);
+  transition: color var(--transition);
+}
+.main-nav a:hover { color: var(--color-gold); }
+.nav-cta {
+  border: 1px solid var(--color-gold);
+  padding: 10px 20px;
+  color: var(--color-gold) !important;
+}
+.nav-cta:hover { background: var(--color-gold); color: var(--color-charcoal) !important; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px; height: 32px;
+  background: none; border: none; cursor: pointer;
+}
+.nav-toggle span { width: 100%; height: 2px; background: var(--color-cream); }
+
+/* ============================================================
+   🔒 HERO — SPLIT SCREEN, FULL BLEED
+   No .container wrapper here on purpose — spans full viewport
+   width/height, split into a text panel and an image panel.
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+.hero-panel {
+  background: var(--color-primary);
+  color: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6vw;
+}
+.hero-eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-gold);
+  margin-bottom: 22px;
+}
+.hero h1 { font-size: 2.9rem; color: var(--color-cream); margin-bottom: 24px; }
+.hero-sub { color: var(--color-sage); font-size: 1.05rem; max-width: 460px; margin-bottom: 36px; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.hero-media { height: 100%; min-height: 100vh; overflow: hidden; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============================================================
+   🔒 CREDENTIALS STRIP
+   ============================================================ */
+.credentials { background: var(--color-charcoal); padding: 22px 0; }
+.credentials-inner {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--color-sage);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.credentials-inner .divider { color: var(--color-gold); }
+
+/* ============================================================
+   🔒 SERVICES — editorial index list, not a card grid
+   ============================================================ */
+.services-inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; }
+.services-list { display: flex; flex-direction: column; }
+.service-row {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--color-border);
+}
+.service-row:last-child { border-bottom: 1px solid var(--color-border); }
+.service-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-gold);
+}
+.service-row h3 { margin-bottom: 6px; }
+.service-row p { color: var(--color-text-light); font-size: 0.95rem; }
+
+/* ============================================================
+   🔒 SEASONAL TIMELINE — SIGNATURE ELEMENT
+   Horizontal line on desktop with 4 gold nodes; collapses to a
+   vertical line on mobile. Assumes exactly 4 .timeline-node blocks.
+   ============================================================ */
+.timeline { background: var(--color-primary); color: var(--color-cream); }
+.timeline .section-label { color: var(--color-gold); }
+.timeline h2 { color: var(--color-cream); }
+
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  position: relative;
+  padding-top: 30px;
+}
+/* The connecting horizontal line behind the dots */
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(184,147,90,0.35);
+}
+.timeline-node { position: relative; }
+.timeline-dot {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  margin-bottom: 22px;
+  box-shadow: 0 0 0 5px var(--color-primary); /* punches a gap in the connecting line */
+}
+.timeline-season {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+.timeline-node p { color: var(--color-sage); font-size: 0.92rem; }
+
+/* ============================================================
+   🔒 GALLERY — offset masonry grid. .tall makes an item span 2 rows.
+   ============================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.gallery-item { overflow: hidden; }
+.gallery-item img { transition: transform 0.4s ease; }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item.tall img { height: 100%; object-fit: cover; }
+
+/* ============================================================
+   🔒 TESTIMONIAL — single large pull-quote, editorial style
+   ============================================================ */
+.testimonial { background: var(--color-charcoal); color: var(--color-cream); text-align: center; }
+.testimonial-inner { max-width: 780px; margin: 0 auto; }
+.quote-mark { font-size: 1.6rem; color: var(--color-gold); margin-bottom: 24px; }
+.quote-text { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; line-height: 1.5; margin-bottom: 28px; }
+.quote-author { color: var(--color-sage); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ============================================================
+   🔒 BOOKING SECTION (day-based appointments + recurring visits)
+   Every class/id here (#closed-day-note, #occurrence-count-group,
+   .appointment-item, .cancel-btn, etc.) is required by script.js
+   exactly as named. Don't rename these.
+   ============================================================ */
+.booking-intro { max-width: 620px; margin-bottom: 56px; }
+.booking-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+
+/* .form-group input/label rules further down (under CONTACT) are
+   shared/global, so they apply here automatically. This rule just
+   gives the booking form itself the same card treatment as the
+   contact form. */
+.booking-form { background: #fff; padding: 40px; border: 1px solid var(--color-border); }
+
+.field-hint { font-size: 0.8rem; color: var(--color-text-light); margin-top: 8px; }
+#closed-day-note { color: #B23A3A; font-weight: 600; }
+
+/* Hidden by default; script.js reveals this only when a recurring pattern is picked */
+#occurrence-count-group { display: none; }
+
+.booking-list-panel {
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  padding: 36px;
+  align-self: stretch;
+}
+.booking-list-panel h3 { color: var(--color-cream); margin-bottom: 8px; }
+.booking-list-note { font-size: 0.82rem; color: var(--color-sage); margin-bottom: 22px; }
+
+.appointment-list { display: flex; flex-direction: column; gap: 14px; }
+.appointment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(241,234,217,0.15);
+  font-size: 0.88rem;
+}
+.appt-meta { color: var(--color-sage); font-size: 0.78rem; }
+.cancel-btn {
+  background: none;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.cancel-btn:hover { background: var(--color-gold); color: var(--color-charcoal); }
+.no-appointments { color: var(--color-sage); font-size: 0.88rem; display: none; }
+
+/* ============================================================
+   🔒 CONTACT — .form-group rules here are shared by BOTH the
+   contact form and the booking form above.
+   ============================================================ */
+.contact-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; }
+.contact-details { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.contact-details i { color: var(--color-gold); margin-right: 10px; width: 18px; }
+
+.contact-form { background: #fff; padding: 40px; border: 1px solid var(--color-border); }
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-text-light);
+}
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: var(--color-cream);
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 1px;
+}
+/* 🔒 .invalid — red outline switched on by script.js. Don't remove. */
+.form-group input.invalid, .form-group textarea.invalid { outline: 1px solid #B23A3A; }
+
+/* 🔒 .form-success — script.js toggles .show on this after a successful submit. */
+.form-success {
+  display: none;
+  margin-top: 16px;
+  padding: 14px;
+  text-align: center;
+  background: rgba(184,147,90,0.12);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.form-success.show { display: block; }
+
+/* ============================================================
+   🔒 FOOTER
+   ============================================================ */
+.site-footer { background: var(--color-charcoal); color: var(--color-sage); padding: 56px 0; }
+.footer-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
+.footer-logo { margin-bottom: 10px; }
+.footer-copy { font-size: 0.8rem; }
+.footer-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-nav a { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.footer-nav a:hover { color: var(--color-gold); }
+.footer-social { display: flex; gap: 18px; font-size: 1.1rem; }
+.footer-social a:hover { color: var(--color-gold); }
+
+/* ============================================================
+   🔒 BACK TO TOP — script.js toggles .show. Don't rename #back-to-top.
+   ============================================================ */
+#back-to-top {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+  border: none;
+  cursor: pointer;
+  opacity: 0; visibility: hidden;
+  transform: translateY(10px);
+  transition: var(--transition);
+  z-index: 90;
+}
+#back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* ============================================================
+   🔒 RESPONSIVE — breakpoint numbers (1000px, 600px) are safe to
+   nudge; class names inside must match the rest of the file.
+   ============================================================ */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-media { min-height: 50vh; order: -1; }
+  .hero-panel { padding: 60px 6vw; }
+  .services-inner, .contact-inner, .booking-layout { grid-template-columns: 1fr; }
+  .timeline-track { grid-template-columns: 1fr; gap: 36px; }
+  .timeline-track::before { top: 0; bottom: 0; left: 5px; width: 1px; height: auto; right: auto; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item.tall { grid-row: span 1; }
+
+  .nav-toggle { display: flex; }
+  .main-nav {
+    position: absolute;
+    top: 92px; left: 0; right: 0;
+    background: var(--color-primary);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 6vw;
+    gap: 20px;
+    transform: translateY(-8px);
+    opacity: 0; visibility: hidden;
+    transition: var(--transition);
+  }
+  .main-nav.open { transform: translateY(0); opacity: 1; visibility: visible; }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.1rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .quote-text { font-size: 1.3rem; }
+  section { padding: 72px 0; }
+}

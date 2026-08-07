@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+  ============================================================================
+   HOW TO READ THE COMMENTS IN THIS FILE
+   ✏️  EDIT ZONE   — safe to change: text, links, phone/email, image sources.
+                     Changing these never breaks the site.
+   🔒 STRUCTURE    — class names, id attributes, div wrappers, <section> tags.
+                     These are what the CSS and JS grab onto to make the site
+                     look right and work right. Renaming/removing/reordering
+                     these can silently break layout or a feature. Leave alone.
+  ============================================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️ EDIT ZONE — page title & meta description -->
+  <title>Hollow Creek Grounds Care | Estate Lawn &amp; Landscape Management</title>
+  <meta name="description" content="Hollow Creek Grounds Care provides refined, year-round lawn and landscape management for discerning homeowners. Estate-quality care, by appointment.">
+
+  <!-- 🔒 STRUCTURE — font & icon library links. PREMIUM TIER uses TWO font
+       families on purpose: Fraunces (serif, headlines) + Jost (sans, body).
+       If you want different fonts, change BOTH this link AND the
+       --font-display / --font-body variables at the top of css/style.css
+       so they match each other. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =======================================================
+       HEADER — thin, understated, uppercase small-caps nav.
+       Starts transparent over the hero; script.js adds a solid
+       background once the visitor scrolls (see .scrolled in CSS).
+       🔒 structure, ✏️ text inside
+  ======================================================== -->
+  <header class="site-header" id="header"> <!-- 🔒 leave class/id as-is -->
+    <div class="container header-inner">
+      <!-- ✏️ EDIT ZONE — business name -->
+      <a href="#hero" class="logo">Hollow Creek<span class="logo-sub">Grounds Care</span></a>
+
+      <!-- ✏️ EDIT ZONE — link text. 🔒 keep every href="#something" matching
+           a real section id further down the page. -->
+      <nav class="main-nav" id="main-nav">
+        <a href="#services">Services</a>
+        <a href="#timeline">Seasonal Care</a>
+        <a href="#gallery">Portfolio</a>
+        <a href="#testimonial">Praise</a>
+        <a href="#booking">Schedule a Visit</a>
+        <a href="#contact" class="nav-cta">Request a Consultation</a>
+      </nav>
+
+      <!-- 🔒 STRUCTURE — hamburger button, required exactly as-is by script.js -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       HERO — SPLIT-SCREEN LAYOUT             🔒 structure, ✏️ text/image
+       Full-bleed diagonal split: dark text panel one side, image the other.
+  ======================================================== -->
+  <section class="hero" id="hero"> <!-- 🔒 id="hero" — the logo links to this -->
+    <div class="hero-panel">
+      <!-- ✏️ EDIT ZONE — headline, subtext, buttons below -->
+      <p class="hero-eyebrow">Est. Grounds Management &mdash; By Appointment</p>
+      <h1>Grounds Kept as Carefully as the Home They Surround</h1>
+      <p class="hero-sub">Hollow Creek provides discreet, detail-driven lawn and landscape management for homeowners who expect their property to look intentional in every season.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-gold">Request a Consultation</a>
+        <a href="#services" class="btn btn-ghost">View Services</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <!-- ✏️ EDIT ZONE — replace this src with the client's real photo -->
+      <img src="https://picsum.photos/seed/estatelawn/900/1100" alt="Manicured estate lawn and landscape">
+    </div>
+  </section>
+
+  <!-- =======================================================
+       CREDENTIAL STRIP                        ✏️ text only
+  ======================================================== -->
+  <section class="credentials">
+    <div class="container credentials-inner">
+      <!-- ✏️ EDIT ZONE — swap any credential text. Add/remove a
+           <span>...</span> plus a <span class="divider">/</span> to
+           add/remove an item; keep at least one divider between items. -->
+      <span>Licensed &amp; Insured</span>
+      <span class="divider">/</span>
+      <span>Est. 2009</span>
+      <span class="divider">/</span>
+      <span>By Referral &amp; Consultation</span>
+      <span class="divider">/</span>
+      <span>Serving North Alabama Estates</span>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       SERVICES — editorial numbered list             🔒 structure, ✏️ content
+  ======================================================== -->
+  <section class="services" id="services">
+    <div class="container services-inner">
+      <div class="services-intro">
+        <!-- ✏️ EDIT ZONE — section intro text -->
+        <p class="section-label">Capabilities</p>
+        <h2>A Complete Grounds Program</h2>
+        <p class="section-sub">Each property is managed under a single tailored plan &mdash; not a menu of one-off jobs.</p>
+      </div>
+
+      <div class="services-list"> <!-- 🔒 keep this wrapper -->
+        <!-- ✏️ EDIT ZONE — each .service-row is copy/paste repeatable.
+             To ADD a service: copy one whole <div class="service-row">...</div>
+             block, bump the number in .service-num, and edit the title/text.
+             🔒 Keep the class="service-row" / "service-num" wrappers — only
+             edit the numbers and words inside them. -->
+        <div class="service-row">
+          <span class="service-num">01</span>
+          <div>
+            <h3>Precision Mowing &amp; Edging</h3>
+            <p>Consistent striping and crisp bed edges on a fixed weekly rhythm.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <span class="service-num">02</span>
+          <div>
+            <h3>Soil &amp; Turf Programs</h3>
+            <p>Custom fertilization, aeration, and overseeding built around your soil analysis.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <span class="service-num">03</span>
+          <div>
+            <h3>Ornamental &amp; Hedge Shaping</h3>
+            <p>Formal or natural pruning of hedges, shrubs, and specimen plantings.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <span class="service-num">04</span>
+          <div>
+            <h3>Seasonal Bed Refresh</h3>
+            <p>Mulch, color rotations, and cleanup timed to each season's transition.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <span class="service-num">05</span>
+          <div>
+            <h3>Irrigation Oversight</h3>
+            <p>System checks and adjustments so watering matches actual weather, not a fixed timer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       SEASONAL CARE TIMELINE — SIGNATURE ELEMENT    ✏️ text only
+       A real sequence (the year's care calendar) — the 4 nodes below
+       are meant to always be Spring/Summer/Autumn/Winter, in order.
+  ======================================================== -->
+  <section class="timeline" id="timeline">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="section-label">The Yearly Rhythm</p>
+        <h2>Grounds Care Follows the Season</h2>
+      </div>
+
+      <!-- ✏️ EDIT ZONE — only the description text in each <p> below.
+           🔒 Keep exactly 4 .timeline-node blocks — the CSS connecting
+           line assumes 4 evenly-spaced nodes. -->
+      <div class="timeline-track">
+        <div class="timeline-node">
+          <div class="timeline-dot"></div>
+          <span class="timeline-season">Spring</span>
+          <p>Pre-emergent treatment, aeration, and bed edging to set the tone for the year.</p>
+        </div>
+        <div class="timeline-node">
+          <div class="timeline-dot"></div>
+          <span class="timeline-season">Summer</span>
+          <p>Weekly precision mowing, irrigation checks, and heat-stress monitoring.</p>
+        </div>
+        <div class="timeline-node">
+          <div class="timeline-dot"></div>
+          <span class="timeline-season">Autumn</span>
+          <p>Overseeding, leaf management, and winterizing fertilization.</p>
+        </div>
+        <div class="timeline-node">
+          <div class="timeline-dot"></div>
+          <span class="timeline-season">Winter</span>
+          <p>Dormant pruning, bed structure cleanup, and planning for spring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       PORTFOLIO / GALLERY                    ✏️ image sources
+       Offset masonry grid — the "tall" class makes an item span 2 rows.
+  ======================================================== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="section-label">Portfolio</p>
+        <h2>Recent Properties</h2>
+      </div>
+      <!-- ✏️ EDIT ZONE — swap each src for a real client photo. 🔒 Keep the
+           class="tall" on the 1st and 4th items if you want the offset
+           look; remove "tall" from all of them for a plain even grid. -->
+      <div class="gallery-grid">
+        <div class="gallery-item tall"><img src="https://picsum.photos/seed/estate1/500/700" alt="Estate property lawn, view one"></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/estate2/500/400" alt="Estate property lawn, view two"></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/estate3/500/400" alt="Estate property lawn, view three"></div>
+        <div class="gallery-item tall"><img src="https://picsum.photos/seed/estate4/500/700" alt="Estate property lawn, view four"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       TESTIMONIAL — single large pull-quote      ✏️ text only
+  ======================================================== -->
+  <section class="testimonial" id="testimonial">
+    <div class="container testimonial-inner">
+      <i class="fa-solid fa-quote-left quote-mark"></i>
+      <!-- ✏️ EDIT ZONE — quote text and author name -->
+      <p class="quote-text">Hollow Creek doesn't just mow &mdash; they manage the property. The difference in how our home presents has been noticed by every neighbor on the street.</p>
+      <p class="quote-author">— Margaret H., Homeowner Since 2019</p>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       SCHEDULE A VISIT (DAY-BASED, AUTO-RECURRING)
+       🔒 STRUCTURE — every id in this section (booking-form, booking-name,
+       booking-phone, booking-service, booking-date, booking-recurrence,
+       occurrence-count-group, booking-count, booking-success,
+       appointment-list, no-appointments, closed-day-note) is required
+       exactly as-is by script.js. Renaming any of them breaks booking.
+       ✏️ You CAN safely edit: heading text, the service <option> list,
+       and the "no Sunday visits" wording (also update BLOCKED_DAYS in
+       script.js if you change which day is closed).
+
+       STORAGE CAVEAT: appointments save to this browser only
+       (localStorage) — see README.md before relying on this for real
+       client bookings.
+  ======================================================== -->
+  <section class="booking" id="booking">
+    <div class="container booking-inner">
+      <div class="booking-intro">
+        <!-- ✏️ EDIT ZONE — heading text -->
+        <p class="section-label">Schedule a Visit</p>
+        <h2>Reserve a Day for Your Grounds</h2>
+        <p class="section-sub">Choose a day — our crew works a full-property route rather than a fixed hour. Set a visit to recur and every future date is calculated for you automatically.</p>
+      </div>
+
+      <div class="booking-layout"> <!-- 🔒 keep wrapper — CSS grid depends on it -->
+        <form class="booking-form" id="booking-form"> <!-- 🔒 id required by script.js -->
+          <div class="form-group">
+            <label for="booking-name">Full Name*</label>
+            <input type="text" id="booking-name" name="name" required> <!-- 🔒 id -->
+          </div>
+          <div class="form-group">
+            <label for="booking-phone">Phone Number*</label>
+            <input type="tel" id="booking-phone" name="phone" required> <!-- 🔒 id -->
+          </div>
+          <div class="form-group">
+            <!-- ✏️ EDIT ZONE — <option> list matches this tier's services -->
+            <label for="booking-service">Service*</label>
+            <select id="booking-service" name="service" required> <!-- 🔒 id -->
+              <option value="">Select a service...</option>
+              <option value="Precision Mowing & Edging">Precision Mowing &amp; Edging</option>
+              <option value="Soil & Turf Program">Soil &amp; Turf Program</option>
+              <option value="Ornamental & Hedge Shaping">Ornamental &amp; Hedge Shaping</option>
+              <option value="Seasonal Bed Refresh">Seasonal Bed Refresh</option>
+              <option value="Irrigation Oversight">Irrigation Oversight</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <!-- type="date" only allows a calendar DAY — no time field
+                 exists here on purpose. 🔒 id="booking-date" -->
+            <label for="booking-date">Preferred Day*</label>
+            <input type="date" id="booking-date" name="date" required>
+            <!-- ✏️ EDIT ZONE — this text; keep it matching BLOCKED_DAYS in script.js -->
+            <p class="field-hint">We do not visit properties on Sundays. <span id="closed-day-note"></span></p>
+          </div>
+          <div class="form-group">
+            <label for="booking-recurrence">Repeat This Visit</label>
+            <select id="booking-recurrence" name="recurrence"> <!-- 🔒 id, and value="..." on each option must stay none/weekly/biweekly/monthly -->
+              <option value="none">One-time visit</option>
+              <option value="weekly">Weekly</option>
+              <option value="biweekly">Every 2 Weeks</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <!-- 🔒 Hidden by default; script.js reveals this only when a
+               recurring option above is chosen. -->
+          <div class="form-group" id="occurrence-count-group">
+            <label for="booking-count">Number of Visits to Schedule</label>
+            <input type="number" id="booking-count" name="count" min="2" max="52" value="8"> <!-- 🔒 id -->
+            <p class="field-hint">Future visits on this pattern are calculated and reserved automatically.</p>
+          </div>
+          <!-- ✏️ EDIT ZONE — button text -->
+          <button type="submit" class="btn btn-gold btn-full">Reserve This Day</button>
+          <p class="form-success" id="booking-success"></p> <!-- 🔒 id, JS fills this in -->
+        </form>
+
+        <!-- 🔒 STRUCTURE — this whole panel is populated by script.js from
+             localStorage. The <ul id="appointment-list"> starts empty on
+             purpose — don't add appointments here by hand. -->
+        <div class="booking-list-panel">
+          <h3>Upcoming Visits</h3>
+          <p class="booking-list-note">Saved in this browser for demo purposes — see README.md for how to make this permanent.</p>
+          <ul id="appointment-list" class="appointment-list"></ul>
+          <p id="no-appointments" class="no-appointments">No visits scheduled yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       CONTACT — consultation-request framing        🔒 form structure, ✏️ contact info
+  ======================================================== -->
+  <section class="contact" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-info">
+        <!-- ✏️ EDIT ZONE — heading, phone/email/area block below -->
+        <p class="section-label">Begin the Conversation</p>
+        <h2>Request a Consultation</h2>
+        <p class="section-sub">We walk every new property in person before proposing a plan. Share a few details and we'll be in touch to schedule a visit.</p>
+        <div class="contact-details">
+          <p><i class="fa-solid fa-phone"></i> (555) 987-6543</p>
+          <p><i class="fa-solid fa-envelope"></i> hello@hollowcreekgrounds.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Serving North Alabama Estates</p>
+        </div>
+      </div>
+
+      <!-- 🔒 STRUCTURE — the <form> tag and every id inside it (name, email,
+           phone, address, message) are wired to script.js for validation.
+           Don't rename these ids or remove "required" unless you also
+           update script.js to match.
+           NOTE: this form validates but does not send anywhere yet — see
+           README.md for how to connect it to Formspree or a backend. -->
+      <form class="contact-form" id="contact-form">
+        <div class="form-group">
+          <label for="name">Full Name*</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address*</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number*</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Property Address</label>
+          <input type="text" id="address" name="address">
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us about your property</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold btn-full">Request Consultation</button>
+        <p class="form-success" id="form-success">Thank you — your request has been received. We'll reach out to schedule your visit.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       FOOTER                          ✏️ text/links, 🔒 structure
+  ======================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <!-- ✏️ EDIT ZONE — business name -->
+        <a href="#hero" class="logo footer-logo">Hollow Creek<span class="logo-sub">Grounds Care</span></a>
+        <!-- 🔒 <span id="year"></span> is auto-filled by script.js — leave it empty -->
+        <p class="footer-copy">© <span id="year"></span> Hollow Creek Grounds Care. All rights reserved.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#services">Services</a>
+        <a href="#timeline">Seasonal Care</a>
+        <a href="#gallery">Portfolio</a>
+        <a href="#booking">Schedule a Visit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <!-- ✏️ EDIT ZONE — replace href="#" with the client's real social links -->
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 🔒 STRUCTURE — back-to-top button, controlled entirely by script.js -->
+  <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
